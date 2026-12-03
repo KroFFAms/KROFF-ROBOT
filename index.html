@@ -56,6 +56,7 @@ article p{margin:0 0 8px}.src{font-size:.82rem;color:var(--mut);overflow-wrap:an
 .cols .tabs button.on{background:var(--soft);color:var(--ac);border-left-color:var(--ac)}
 summary{font-size:1.12rem}article p{font-size:1.05rem}.use{font-size:1rem}.src{font-size:.9rem}input{font-size:1.05rem}
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.side{position:static}.cols .top{flex-direction:row;align-items:center}.cols .tabs{flex-direction:row;flex-wrap:wrap;gap:6px}.cols .tabs button{border:1px solid var(--line);background:var(--card);border-radius:20px;font-size:1rem;color:var(--fg)}.cols .tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}}
+.mk{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.mk button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:16px;padding:5px 12px;font:inherit;font-size:.9rem;cursor:pointer}.mk button.on{background:var(--ac);color:#fff;border-color:var(--ac)}td{padding:4px 6px;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){#home .robot,.eye{animation:none}}
 </style>
 <div class="w">
@@ -103,16 +104,19 @@ summary{font-size:1.12rem}article p{font-size:1.05rem}.use{font-size:1rem}.src{f
 /* ===== MA'LUMOT: har kuni faqat shu qismni yangi hisobot bilan almashtiring ===== */
 const SANA="3-dekabr 2026";
 const SALOM="Assalomu alaykum, Anvarjon Akmalovich! Marhamat, so'nggi yangiliklarga kirib ko'rishingiz mumkin. Kerakli guruhni bosing.";
-const D=[
-{s:"O'zbekiston",top:1,t:"Dekabrdan kuchga kiradigan o'zgarishlar",p:"11-dekabrdan tungi shovqin cheklanadi (ish kunlari 23:00–07:00, dam olish kunlari 22:00–09:00), ta'mirlash va qurilish ham shunga kiradi. 12-dekabrdan renovatsiya qonuni kuchga kiradi. Dekabr oxiridan ruxsatsiz ko'p qavatli uy qurish uchun jazo qattiqlashadi; qurilishni boshlash xabardor qilish o'rniga ruxsat olish tartibiga o'tadi.",m:"Spot.uz, O'zbekiston, o'zbekcha, 30.11.2026",u:"https://www.spot.uz/oz/2026/11/30/december-changes/",f:"Pudratchi mijozlarga tungi ishlar cheklanishini eslating; ruxsatsiz obyektlarga material berishdan oldin hujjat so'rang."},
-{s:"O'zbekiston",t:"171 ta obyektda qurilish to'xtatildi",p:"Qurilish inspeksiyasi ekologik talablar bo'yicha 2 072 ta yozma ko'rsatma berdi; 171 ta obyektda ishlar ko'rsatmalar bajarilguncha vaqtincha to'xtatilgan. Tekshiruvlar davom etmoqda.",m:"Spot.uz, O'zbekiston, o'zbekcha, 02.12.2026",u:"https://www.spot.uz/oz/2026/12/02/construction-stop/",f:"To'xtatilgan obyektlarda buyurtmalar kechikishi mumkin; to'lov va yetkazish muddatini oldindan kelishing."},
-{s:"O'zbekiston",t:"Yangi Toshkent: master reja va 5,5 mlrd dollarlik kelishuvlar",p:"Yangi Toshkentda 7,79 mln kv. metr turar joy va 2,5 mln kv. metr noturar joy qurilishi rejalashtirilgan. 21 investor bilan jami 5,5 mlrd dollarlik kelishuv imzolangan, yana 18 investor bilan 2 mlrd dollarlik loyihalar muhokamada.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 03.12.2026",u:"https://www.gazeta.uz/oz/2026/12/03/new-tashkent-projects/",f:"Katta loyiha uzoq muddat material talabini oshiradi; yirik ta'minotchilar bilan hamkorlik imkoniyatini kuzating."},
-{s:"O'zbekiston",t:"Qo'shimcha qavatlar eskrou orqali cheklanadi",p:"Senatda ba'zi quruvchilar 8 qavatli loyiha asosida 13–15 qavat qurayotgani muhokama qilindi. Eskrou qonuni qabul qilingach, moliyalashtirish tasdiqlangan loyihaga bog'lanadi. «Ulushli qurilish» loyihasi 10-noyabrda birinchi o'qishda ko'rilgan.",m:"tafs.uz, O'zbekiston, inglizcha, 02.12.2026",u:"https://tafs.uz/en/2026/12/02/construction-of-extra-floors-in-uzbekistan-is-planned-to-be-restricted-through-escrow-accounts",f:"Ko'p qavatli loyihalarda hajm loyihaga bog'lanadi, ulgurji buyurtmani rejalashtirish osonlashishi mumkin (taxmin)."},
-{s:"Yangi mahsulotlar",top:1,t:"Yo'l qurilishida polimer bitum va geotekstil",p:"2027 yildan xalqaro ahamiyatdagi yo'llarda majburiy, keyin davlat va mahalliy yo'llarga kengayadi. Farg'ona zavodi 2027 mart oyidan 50 ming tonna polimer bitum chiqaradi, yil oxirigacha kamida 100 ming tonna. Urganch–Xiva yo'lida geotekstil sinovdan o'tgan.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 01.12.2026",u:"https://www.gazeta.uz/oz/2026/12/01/roads/",f:"Yo'l pudratchilari geotekstil/bitumga qiziqishi mumkin; assortimentga qo'shishni o'rganing (taxmin)."},
-{s:"Dizayn",t:"Italiya keramikasi: 2026 qish plitka tendensiyalari",p:"Ceramics of Italy to'rtta yo'nalishni ajratdi: terrakota, ohaktosh va travertin kabi tabiiy tuproq ranglari; yashil (fistashka, shalfey, zaytun) yangi asosiy neytral rang; haqiqiyroq yog'ochsimon chinni plitka; suv ranglari va yaltiroq, hajmli sirtlar; kulrang va ko'k osmon tuslari.",m:"Floor Covering News, AQSH (Italiya hisoboti), inglizcha, 02.12.2026",u:"https://www.fcnews.net/2026/12/ceramics-of-italy-highlights-four-tile-trends-for-fall-and-winter-2026/",f:"Plitka ko'rgazmasiga yashil va terrakota tuslarini qo'shishni o'ylab ko'ring."},
+let D=[
+{s:"Qonun va soliq",top:1,t:"Dekabrdan kuchga kiradigan o'zgarishlar",p:"11-dekabrdan tungi shovqin cheklanadi (ish kunlari 23:00–07:00, dam olish kunlari 22:00–09:00), ta'mirlash va qurilish ham shunga kiradi. 12-dekabrdan renovatsiya qonuni kuchga kiradi. Dekabr oxiridan ruxsatsiz ko'p qavatli uy qurish uchun jazo qattiqlashadi; qurilishni boshlash xabardor qilish o'rniga ruxsat olish tartibiga o'tadi.",m:"Spot.uz, O'zbekiston, o'zbekcha, 30.11.2026",u:"https://www.spot.uz/oz/2026/11/30/december-changes/",f:"Pudratchi mijozlarga tungi ishlar cheklanishini eslating; ruxsatsiz obyektlarga material berishdan oldin hujjat so'rang."},
+{s:"Qonun va soliq",t:"171 ta obyektda qurilish to'xtatildi",p:"Qurilish inspeksiyasi ekologik talablar bo'yicha 2 072 ta yozma ko'rsatma berdi; 171 ta obyektda ishlar ko'rsatmalar bajarilguncha vaqtincha to'xtatilgan. Tekshiruvlar davom etmoqda.",m:"Spot.uz, O'zbekiston, o'zbekcha, 02.12.2026",u:"https://www.spot.uz/oz/2026/12/02/construction-stop/",f:"To'xtatilgan obyektlarda buyurtmalar kechikishi mumkin; to'lov va yetkazish muddatini oldindan kelishing."},
+{s:"Loyihalar",t:"Yangi Toshkent: master reja va 5,5 mlrd dollarlik kelishuvlar",p:"Yangi Toshkentda 7,79 mln kv. metr turar joy va 2,5 mln kv. metr noturar joy qurilishi rejalashtirilgan. 21 investor bilan jami 5,5 mlrd dollarlik kelishuv imzolangan, yana 18 investor bilan 2 mlrd dollarlik loyihalar muhokamada.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 03.12.2026",u:"https://www.gazeta.uz/oz/2026/12/03/new-tashkent-projects/",f:"Katta loyiha uzoq muddat material talabini oshiradi; yirik ta'minotchilar bilan hamkorlik imkoniyatini kuzating."},
+{s:"Qonun va soliq",t:"Qo'shimcha qavatlar eskrou orqali cheklanadi",p:"Senatda ba'zi quruvchilar 8 qavatli loyiha asosida 13–15 qavat qurayotgani muhokama qilindi. Eskrou qonuni qabul qilingach, moliyalashtirish tasdiqlangan loyihaga bog'lanadi. «Ulushli qurilish» loyihasi 10-noyabrda birinchi o'qishda ko'rilgan.",m:"tafs.uz, O'zbekiston, inglizcha, 02.12.2026",u:"https://tafs.uz/en/2026/12/02/construction-of-extra-floors-in-uzbekistan-is-planned-to-be-restricted-through-escrow-accounts",f:"Ko'p qavatli loyihalarda hajm loyihaga bog'lanadi, ulgurji buyurtmani rejalashtirish osonlashishi mumkin (taxmin)."},
+{s:"Yangi mahsulot",top:1,t:"Yo'l qurilishida polimer bitum va geotekstil",p:"2027 yildan xalqaro ahamiyatdagi yo'llarda majburiy, keyin davlat va mahalliy yo'llarga kengayadi. Farg'ona zavodi 2027 mart oyidan 50 ming tonna polimer bitum chiqaradi, yil oxirigacha kamida 100 ming tonna. Urganch–Xiva yo'lida geotekstil sinovdan o'tgan.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 01.12.2026",u:"https://www.gazeta.uz/oz/2026/12/01/roads/",f:"Yo'l pudratchilari geotekstil/bitumga qiziqishi mumkin; assortimentga qo'shishni o'rganing (taxmin)."},
 ];
 const $=id=>document.getElementById(id);
-const secs=["Hammasi","O'zbekiston","Yangi mahsulotlar","Narxlar","Strategiya","Dizayn"];
+const secs=["Hammasi","Narxlar","Ishlab chiqaruvchilar","Qonun va soliq","Tenderlar","Loyihalar","Kredit va kurs","Yangi mahsulot"];
+const KEY={narxlar:"Narxlar",ishlab_chiqaruvchilar:"Ishlab chiqaruvchilar",qonun_soliq:"Qonun va soliq",tenderlar:"Tenderlar",loyihalar:"Loyihalar",kredit_kurs:"Kredit va kurs",yangi_mahsulot:"Yangi mahsulot"};
+const DBURL="https://xxrwtckfslenizunotuq.supabase.co/rest/v1/",DBKEY="sb_publishable_0lWzhrvKmANW_EkJXkOiYw_3ATs9y0_";
+const H={apikey:DBKEY,Authorization:"Bearer "+DBKEY};
+let MARK={},EXTRA={narxlar:[],korxonalar:[],tenderlar:[]},FROMDB=false;
 let cur="Hammasi",qs="",VOICE=true,LAST="";
 const SS=window.speechSynthesis;
 function uzVoice(){if(!SS)return null;const a=SS.getVoices();return a.find(v=>/^uz/i.test(v.lang))||a.find(v=>/^tr/i.test(v.lang))||a.find(v=>/^ru/i.test(v.lang))||null}
@@ -122,22 +126,42 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 function bubble(t,sp){LAST=t;$("bub").innerHTML="<b>Robot:</b> "+esc(t)+`<button class="snd" id="snd" title="Ovozni yoqish/o'chirish">${VOICE?"\ud83d\udd0a":"\ud83d\udd07"}</button>`;if(sp)speak(t)}
 function show(v){["home","p1","p2"].forEach(x=>$(x).hidden=x!=v);window.scrollTo(0,0)}
 function lnk(d){return /o'zbekcha/i.test(d.m)?d.u:"https://translate.google.com/translate?sl=auto&tl=uz&u="+encodeURIComponent(d.u)}
-function card(d){return `<article><details><summary><span>${esc(d.t)}</span></summary><p>${esc(d.p)}</p><p class="src"><b>Manba:</b> ${esc(d.m)}</p><a class="go" href="${lnk(d)}" target="_blank" rel="noopener">Rasm va to'liq ma'lumotni ko'rish \u2192</a><p class="use"><b>KROFF uchun foydasi:</b> ${esc(d.f)}</p></details></article>`}
-function renderBrief(){$("sub").textContent=SANA+" \u00b7 faqat oxirgi 3 kunlik yangiliklar";const bl=D.filter(d=>!d.old&&(cur=="Hammasi"||d.s==cur));$("brief").innerHTML=(bl.length?"":"<p class='note'>Oxirgi 3 kunda yangi ma'lumot topilmadi.</p>")+bl.map(d=>`<div class="bi"><em>${esc(d.s)}</em><b>${esc(d.t)}</b><span>\u2192 ${esc(d.f)}</span></div>`).join("")}
+function card(d){const mk=d.id&&MARK[d.id];const bt=d.id?`<p class="mk">${[["oqidim","O'qidim"],["muhim","Muhim"],["keraksiz","Keraksiz"]].map(([k,l])=>`<button data-mk="${k}" data-id="${d.id}" class="${mk==k?"on":""}">${l}</button>`).join("")}</p>`:"";return `<article><details><summary><span>${mk=="muhim"?"\u2605 ":""}${mk=="oqidim"?"\u2713 ":""}${esc(d.t)}</span></summary><p>${esc(d.p)}</p>${d.n?`<p><b>Narx:</b> ${esc(d.n)}</p>`:""}${d.k?`<p><b>Korxona:</b> ${esc(d.k)}</p>`:""}<p class="src"><b>Manba:</b> ${esc(d.m)}</p><a class="go" href="${lnk(d)}" target="_blank" rel="noopener">Rasm va to'liq ma'lumotni ko'rish \u2192</a>${d.f?`<p class="use"><b>KROFF uchun foydasi:</b> ${esc(d.f)}</p>`:""}${bt}</details></article>`}
+function vis(d){return !(d.id&&MARK[d.id]=="keraksiz")}
+function srt(a){return a.slice().sort((x,y)=>((MARK[y.id]=="muhim")-(MARK[x.id]=="muhim")))}
+function extraHTML(){if(qs)return"";const e=[];
+ if(cur=="Narxlar"&&EXTRA.narxlar.length)e.push("<article><b>Narxlar jadvali</b><table style='width:100%;border-collapse:collapse;margin-top:6px'>"+EXTRA.narxlar.map(r=>`<tr><td>${esc(r.mahsulot||"")}</td><td>${esc(r.korxona||"")}</td><td><b>${esc(String(r.narx??""))} ${esc(r.birlik||"")}</b></td></tr>`).join("")+"</table></article>");
+ if(cur=="Ishlab chiqaruvchilar"&&EXTRA.korxonalar.length)e.push(EXTRA.korxonalar.map(r=>`<article><b>${esc(r.nomi)}</b><p>${esc(r.mahsulotlar||"")}${r.hudud?" \u00b7 "+esc(r.hudud):""}</p>${r.aloqa?`<p class="src">${esc(r.aloqa)}</p>`:""}</article>`).join(""));
+ if(cur=="Tenderlar"&&EXTRA.tenderlar.length)e.push(EXTRA.tenderlar.map(r=>`<article><b>${esc(r.nomi)}</b><p>${esc(r.buyurtmachi||"")} ${esc(r.summa||"")}${r.muddat?" \u00b7 muddat: "+esc(r.muddat):""}</p>${r.havola?`<a class="go" href="https://translate.google.com/translate?sl=auto&tl=uz&u=${encodeURIComponent(r.havola)}" target="_blank" rel="noopener">Ochish \u2192</a>`:""}</article>`).join(""));
+ return e.join("")}
+function renderBrief(){$("sub").textContent=SANA+" \u00b7 faqat oxirgi 3 kunlik yangiliklar";const bl=srt(D.filter(d=>!d.old&&vis(d)&&(cur=="Hammasi"||d.s==cur)));$("brief").innerHTML=(bl.length?"":"<p class='note'>Oxirgi 3 kunda yangi ma'lumot topilmadi.</p>")+bl.map(d=>`<div class="bi"><em>${esc(d.s)}</em><b>${esc(d.t)}</b><span>\u2192 ${esc(d.f)}</span></div>`).join("")}
 function tabsHTML(){return secs.map(s=>`<button class="${s==cur?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}
 function renderList(){
  $("tabs").innerHTML=tabsHTML();$("tabs1").innerHTML=tabsHTML();
- let r=D.filter(d=>cur=="Hammasi"||d.s==cur);
+ let r=srt(D.filter(d=>vis(d)&&(cur=="Hammasi"||d.s==cur)));
  if(qs)r=r.filter(d=>(d.t+d.p+d.f).toLowerCase().includes(qs));
- $("list").innerHTML=r.map(card).join("")+(r.length?"":"<p class='note'>Oxirgi 3 kunda yangi ma'lumot topilmadi.</p>")+(cur=="Hammasi"&&!qs?"<p class='note'>Video/blog bo'limi: bugun tekshirilgan video topilmadi, shuning uchun to'qilmadi.</p>":"")}
-function start(){show("p1");speak("Bugungi yangiliklar: "+D.filter(d=>!d.old).length+" ta.")}
+ $("list").innerHTML=extraHTML()+r.map(card).join("")+(r.length||extraHTML()?"":"<p class='note'>Hozircha yangi ma'lumot yo'q.</p>")+(cur=="Hammasi"&&!qs?"<p class='note'>Video/blog bo'limi: bugun tekshirilgan video topilmadi, shuning uchun to'qilmadi.</p>":"")}
+function start(){show("p1");speak("Bugungi yangiliklar: "+D.filter(d=>!d.old&&vis(d)).length+" ta.")}
 $("go").onclick=start;document.querySelector("#home .robot").onclick=start;
 $("b1").onclick=()=>{show("home");bubble(SALOM,true)};
 $("more").onclick=()=>{show("p2");renderList()};
 $("b2").onclick=()=>show("p1");
 const tabClick=e=>{const t=e.target.closest("[data-s]");if(t){cur=t.dataset.s;renderList();renderBrief()}};$("tabs").onclick=tabClick;$("tabs1").onclick=tabClick;
+$("list").onclick=async e=>{const b=e.target.closest("[data-mk]");if(!b)return;const id=+b.dataset.id,k=b.dataset.mk;const open=[...document.querySelectorAll("#list details[open] summary span")].map(x=>x.textContent);
+ const was=MARK[id];MARK[id]=was==k?undefined:k;renderList();renderBrief();
+ try{const r=was==k?await fetch(DBURL+"rahbar_belgilari?yangilik_id=eq."+id,{method:"DELETE",headers:H}):await fetch(DBURL+"rahbar_belgilari?on_conflict=yangilik_id",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({yangilik_id:id,holat:k,yangilangan:new Date().toISOString()})});if(!r.ok)throw 0}catch(_){MARK[id]=was;renderList();renderBrief();alert("Belgi saqlanmadi. Internetni tekshiring.")}};
 $("q").oninput=e=>{qs=e.target.value.trim().toLowerCase();renderList()};
 $("bub").onclick=e=>{if(e.target.id=="snd"){VOICE=!VOICE;if(!VOICE&&SS)SS.cancel();bubble(LAST,VOICE)}};
 renderBrief();renderList();bubble(SALOM,false);
+async function loadDB(){try{
+ const g=p=>fetch(DBURL+p,{headers:H}).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const since=new Date(Date.now()-60*864e5).toISOString().slice(0,10);
+ const [y,mk,np,ko,te]=await Promise.all([g("yangiliklar?select=*&sana=gte."+since+"&order=sana.desc,id.desc&limit=300"),g("rahbar_belgilari?select=*"),g("narxlar?select=*&order=sana.desc&limit=100"),g("korxonalar?select=*&order=nomi&limit=100"),g("tenderlar?select=*&order=muddat.asc&limit=100")]);
+ if(!y.length&&!np.length&&!ko.length&&!te.length)return;
+ const cut=new Date(Date.now()-3*864e5).toISOString().slice(0,10);
+ D=y.map(r=>({id:r.id,s:KEY[r.bolim]||"Yangi mahsulot",top:r.muhim?1:0,old:r.sana<cut,t:r.sarlavha,p:r.matn||"",n:r.narx,k:r.korxona,m:(r.manba||"")+(r.sana?", "+r.sana:""),u:r.havola||"#",f:r.foyda||""}));
+ mk.forEach(r=>MARK[r.yangilik_id]=r.holat);EXTRA={narxlar:np,korxonalar:ko,tenderlar:te};FROMDB=true;
+ renderBrief();renderList()}catch(_){/* internet yo'q: ichidagi ma'lumot ko'rsatiladi */}}
+loadDB();
 </script>
 </body></html>
