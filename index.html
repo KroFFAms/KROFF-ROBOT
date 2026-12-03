@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>KROFF Yangiliklar Roboti</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#eef2ef;--card:#fff;--fg:#1d2420;--mut:#5b6660;--line:#dde2dd;--ac:#1f6f54;--soft:#e1f0e9}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1a211e;--fg:#e6ebe7;--mut:#9aa6a0;--line:#2b3530;--ac:#5fc59d;--soft:#1d332b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1a211e;--fg:#e6ebe7;--mut:#9aa6a0;--line:#2b3530;--ac:#5fc59d;--soft:#1d332b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,Segoe UI,sans-serif;padding:20px 16px;min-height:100vh}
+.w{max-width:1000px;margin:0 auto}
+[hidden]{display:none!important}
+#home{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+#home .robot{width:min(46vw,200px);animation:fl 3s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.eye{animation:bl 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:520px;font-size:1.15rem;position:relative}
+.bub b{color:var(--ac)}
+.bub::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.btn{border:0;background:var(--ac);color:#fff;font:inherit;font-weight:600;padding:12px 26px;border-radius:12px;cursor:pointer}
+.btn:focus-visible,.back:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.back{border:0;background:none;color:var(--ac);cursor:pointer;font:inherit;padding:0 0 10px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.top .robot{width:52px;flex:none}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--mut);font-size:.88rem;margin:0 0 14px}
+.bi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:3px}
+.bi em{font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.bi b{font-size:1.2rem;line-height:1.3}.bi span{color:var(--mut);font-size:1.02rem}
+.more{display:flex;justify-content:center;margin:18px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
+.cols .tabs{flex-direction:column;flex-wrap:nowrap;position:sticky;top:12px;margin:0}
+.cols .tabs button{border-radius:10px;text-align:left;padding:10px 14px}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.cols .tabs{flex-direction:row;flex-wrap:wrap;position:static}.cols .tabs button{border-radius:20px}}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.92rem}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);margin-bottom:10px;font:inherit}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}summary::after{content:"\25be";color:var(--ac)}
+details[open] summary::after{content:"\25b4"}details[open] summary{margin-bottom:8px}
+article p{margin:0 0 8px}.src{font-size:.82rem;color:var(--mut);overflow-wrap:anywhere}
+.use{background:var(--soft);border-radius:6px;padding:7px 10px;font-size:.92rem}.use b{color:var(--ac)}
+.go{display:inline-block;margin:0 0 8px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;padding:7px 14px;border-radius:8px}
+.note{background:var(--soft);border-radius:8px;padding:9px 12px;font-size:.9rem}
+.snd{border:0;background:none;color:var(--ac);cursor:pointer;font-size:1rem;padding:0 0 0 6px}
+.side{position:sticky;top:12px}
+.cols{grid-template-columns:250px minmax(0,1fr)}
+.cols .top{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:16px}
+.cols .top .robot{width:88px}
+.cols .tabs{gap:2px}
+.cols .tabs button{border:0;border-left:4px solid transparent;background:none;border-radius:0 10px 10px 0;padding:12px 14px;font-size:1.2rem;font-weight:600;color:var(--mut);text-align:left}
+.cols .tabs button:hover{background:var(--soft);color:var(--fg)}
+.cols .tabs button.on{background:var(--soft);color:var(--ac);border-left-color:var(--ac)}
+summary{font-size:1.12rem}article p{font-size:1.05rem}.use{font-size:1rem}.src{font-size:.9rem}input{font-size:1.05rem}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.side{position:static}.cols .top{flex-direction:row;align-items:center}.cols .tabs{flex-direction:row;flex-wrap:wrap;gap:6px}.cols .tabs button{border:1px solid var(--line);background:var(--card);border-radius:20px;font-size:1rem;color:var(--fg)}.cols .tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}}
+@media(prefers-reduced-motion:reduce){#home .robot,.eye{animation:none}}
+</style>
+<div class="w">
+<section id="home">
+<svg class="robot" viewBox="0 0 100 110" aria-hidden="true">
+<line x1="50" y1="6" x2="50" y2="20" stroke="#1f6f54" stroke-width="3"/><circle cx="50" cy="6" r="5" fill="#e8b25a"/>
+<rect x="14" y="20" width="72" height="56" rx="14" fill="#1f6f54"/>
+<rect x="22" y="30" width="56" height="34" rx="9" fill="#e1f0e9"/>
+<ellipse class="eye" cx="38" cy="45" rx="6" ry="7" fill="#1d2420"/><ellipse class="eye" cx="62" cy="45" rx="6" ry="7" fill="#1d2420"/>
+<path d="M40 56 Q50 63 60 56" stroke="#1d2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="30" y="80" width="40" height="24" rx="8" fill="#1f6f54"/><rect x="38" y="86" width="24" height="6" rx="3" fill="#e1f0e9"/>
+<rect x="6" y="38" width="8" height="18" rx="4" fill="#174f3c"/><rect x="86" y="38" width="8" height="18" rx="4" fill="#174f3c"/></svg>
+<div class="bub" id="bub"></div>
+<button class="btn" id="go">Yangiliklarni ko'rish</button>
+</section>
+<section id="p1" hidden>
+<button class="back" id="b1">&larr; Robot</button>
+<div class="cols"><aside class="side"><div class="top"><svg class="robot" viewBox="0 0 100 110" aria-hidden="true">
+<line x1="50" y1="6" x2="50" y2="20" stroke="#1f6f54" stroke-width="3"/><circle cx="50" cy="6" r="5" fill="#e8b25a"/>
+<rect x="14" y="20" width="72" height="56" rx="14" fill="#1f6f54"/>
+<rect x="22" y="30" width="56" height="34" rx="9" fill="#e1f0e9"/>
+<ellipse class="eye" cx="38" cy="45" rx="6" ry="7" fill="#1d2420"/><ellipse class="eye" cx="62" cy="45" rx="6" ry="7" fill="#1d2420"/>
+<path d="M40 56 Q50 63 60 56" stroke="#1d2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="30" y="80" width="40" height="24" rx="8" fill="#1f6f54"/><rect x="38" y="86" width="24" height="6" rx="3" fill="#e1f0e9"/>
+<rect x="6" y="38" width="8" height="18" rx="4" fill="#174f3c"/><rect x="86" y="38" width="8" height="18" rx="4" fill="#174f3c"/></svg><h1>Bugun nimani bilish kerak</h1></div><div class="tabs" id="tabs1"></div></aside>
+<div><p class="sub" id="sub"></p>
+<div id="brief"></div>
+<div class="more"><button class="btn" id="more">Batafsil &rarr;</button></div></div></div>
+</section>
+<section id="p2" hidden>
+<button class="back" id="b2">&larr; Qisqa xulosa</button>
+<div class="cols"><aside class="side"><div class="top"><svg class="robot" viewBox="0 0 100 110" aria-hidden="true">
+<line x1="50" y1="6" x2="50" y2="20" stroke="#1f6f54" stroke-width="3"/><circle cx="50" cy="6" r="5" fill="#e8b25a"/>
+<rect x="14" y="20" width="72" height="56" rx="14" fill="#1f6f54"/>
+<rect x="22" y="30" width="56" height="34" rx="9" fill="#e1f0e9"/>
+<ellipse class="eye" cx="38" cy="45" rx="6" ry="7" fill="#1d2420"/><ellipse class="eye" cx="62" cy="45" rx="6" ry="7" fill="#1d2420"/>
+<path d="M40 56 Q50 63 60 56" stroke="#1d2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="30" y="80" width="40" height="24" rx="8" fill="#1f6f54"/><rect x="38" y="86" width="24" height="6" rx="3" fill="#e1f0e9"/>
+<rect x="6" y="38" width="8" height="18" rx="4" fill="#174f3c"/><rect x="86" y="38" width="8" height="18" rx="4" fill="#174f3c"/></svg><h1>Batafsil yangiliklar</h1></div><div class="tabs" id="tabs"></div></aside>
+<div><input id="q" placeholder="Qidirish (masalan: beton, narx, qonun)">
+<div id="list"></div></div></div>
+</section>
+</div>
+<script>
+/* ===== MA'LUMOT: har kuni faqat shu qismni yangi hisobot bilan almashtiring ===== */
+const SANA="3-dekabr 2026";
+const SALOM="Assalomu alaykum, Anvarjon Akmalovich! Marhamat, so'nggi yangiliklarga kirib ko'rishingiz mumkin. Kerakli guruhni bosing.";
+const D=[
+{s:"O'zbekiston",top:1,t:"Qurilish hajmi 10 oyda 370,7 trln so'm, o'sish sekinlashdi",p:"Yanvar–oktyabrda 370,7 trln so'mlik qurilish ishlari bajarildi (+11%). O'sish sur'ati 13,6% dan 11% gacha pasaygan. Aholining o'z qurilishi 87,7 trln so'm (23,6%), o'sish 12,2%. Yirik tashkilotlarda o'sish 9,5%, kichik korxonalarda 11,2%.",m:"Anhor.uz, O'zbekiston, o'zbekcha, 02.12.2026",u:"https://anhor.uz/uzl/iqtisodiyot/qurilish-hajmi-oshdi-sekinlashdi",f:"Aholining o'z qurilishi o'sishda davom etmoqda, bu do'kon mijozlariga eng yaqin segment."},
+{s:"O'zbekiston",top:1,t:"Dekabrdan kuchga kiradigan o'zgarishlar",p:"11-dekabrdan tungi shovqin cheklanadi (ish kunlari 23:00–07:00, dam olish kunlari 22:00–09:00), ta'mirlash va qurilish ham shunga kiradi. 12-dekabrdan renovatsiya qonuni kuchga kiradi. Dekabr oxiridan ruxsatsiz ko'p qavatli uy qurish uchun jazo qattiqlashadi; qurilishni boshlash xabardor qilish o'rniga ruxsat olish tartibiga o'tadi.",m:"Spot.uz, O'zbekiston, o'zbekcha, 30.11.2026",u:"https://www.spot.uz/oz/2026/11/30/december-changes/",f:"Pudratchi mijozlarga tungi ishlar cheklanishini eslating; ruxsatsiz obyektlarga material berishdan oldin hujjat so'rang."},
+{s:"O'zbekiston",t:"171 ta obyektda qurilish to'xtatildi",p:"Qurilish inspeksiyasi ekologik talablar bo'yicha 2 072 ta yozma ko'rsatma berdi; 171 ta obyektda ishlar ko'rsatmalar bajarilguncha vaqtincha to'xtatilgan. Tekshiruvlar davom etmoqda.",m:"Spot.uz, O'zbekiston, o'zbekcha, 02.12.2026",u:"https://www.spot.uz/oz/2026/12/02/construction-stop/",f:"To'xtatilgan obyektlarda buyurtmalar kechikishi mumkin; to'lov va yetkazish muddatini oldindan kelishing."},
+{s:"O'zbekiston",t:"Yangi Toshkent: master reja va 5,5 mlrd dollarlik kelishuvlar",p:"Yangi Toshkentda 7,79 mln kv. metr turar joy va 2,5 mln kv. metr noturar joy qurilishi rejalashtirilgan. 21 investor bilan jami 5,5 mlrd dollarlik kelishuv imzolangan, yana 18 investor bilan 2 mlrd dollarlik loyihalar muhokamada.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 03.12.2026",u:"https://www.gazeta.uz/oz/2026/12/03/new-tashkent-projects/",f:"Katta loyiha uzoq muddat material talabini oshiradi; yirik ta'minotchilar bilan hamkorlik imkoniyatini kuzating."},
+{s:"O'zbekiston",t:"Qo'shimcha qavatlar eskrou orqali cheklanadi",p:"Senatda ba'zi quruvchilar 8 qavatli loyiha asosida 13–15 qavat qurayotgani muhokama qilindi. Eskrou qonuni qabul qilingach, moliyalashtirish tasdiqlangan loyihaga bog'lanadi. «Ulushli qurilish» loyihasi 10-noyabrda birinchi o'qishda ko'rilgan.",m:"tafs.uz, O'zbekiston, inglizcha, 02.12.2026",u:"https://tafs.uz/en/2026/12/02/construction-of-extra-floors-in-uzbekistan-is-planned-to-be-restricted-through-escrow-accounts",f:"Ko'p qavatli loyihalarda hajm loyihaga bog'lanadi, ulgurji buyurtmani rejalashtirish osonlashishi mumkin (taxmin)."},
+{s:"Yangi mahsulotlar",top:1,t:"Yo'l qurilishida polimer bitum va geotekstil",p:"2027 yildan xalqaro ahamiyatdagi yo'llarda majburiy, keyin davlat va mahalliy yo'llarga kengayadi. Farg'ona zavodi 2027 mart oyidan 50 ming tonna polimer bitum chiqaradi, yil oxirigacha kamida 100 ming tonna. Urganch–Xiva yo'lida geotekstil sinovdan o'tgan.",m:"Gazeta.uz, O'zbekiston, o'zbekcha, 01.12.2026",u:"https://www.gazeta.uz/oz/2026/12/01/roads/",f:"Yo'l pudratchilari geotekstil/bitumga qiziqishi mumkin; assortimentga qo'shishni o'rganing (taxmin)."},
+{s:"Yangi mahsulotlar",t:"Rim betonidan ilhomlangan kam uglerodli beton (Germaniya)",p:"Fraunhofer IBP qadimgi Rim betoni tamoyillarini qo'llab, chiqindi kuli va pirolizdan olingan «pirochar» bilan kam uglerodli beton ustida ishlamoqda. Bu hozircha tadqiqot, sotuvdagi mahsulot emas. Natijalar 11–15 yanvar 2027 Myunxen BAU ko'rgazmasida ko'rsatiladi.",m:"EuropaWire (Fraunhofer), Germaniya, inglizcha, 01.12.2026",u:"https://news.europawire.eu/fraunhofer-turns-roman-concrete-research-into-a-blueprint-for-low-carbon-construction-materials/2026/12/01/17/35/08/190892/",f:"Hozircha kuzatib borish yetarli."},
+{s:"Strategiya",t:"Buyuk Britaniya: materiallar bozori zaif",p:"2026 yilning 9 oyida tayyor beton hajmi taxminan 7% past, uy-joy qurilishi eng zaif. Qo'rg'oshin taqchil. Yanvarda narx oshirish kutilmoqda.",m:"Construction Leadership Council, Buyuk Britaniya, inglizcha, 02.12.2026",u:"https://www.constructionleadershipcouncil.co.uk/news/construction-material-supply/",f:"Ta'minotchilar yanvarda narx oshirishi mumkin; sotuv narxlarini oldindan rejalang."},
+{s:"O'zbekiston",t:"Import eksportdan 15,4 mlrd dollarga oshdi",p:"Yanvar–oktyabrda tashqi savdo 73,2 mlrd dollar. Import 44,3 mlrd dollar (+14,8%), eksport 28,9 mlrd dollar (−2,4%); oltinsiz eksport +32,3%. Asosiy hamkorlar: Xitoy 23,2%, Rossiya 16,1%, Qozog'iston 6,5%, Turkiya 3,5%. Tovarlar kesimi maqolada yo'q.",m:"Kun.uz, O'zbekiston, o'zbekcha, 02.12.2026",u:"https://kun.uz/news/2026/12/02/ozbekiston-importi-eksportdan-154-mlrd-dollarga-oshdi-63142",f:"Import o'sib borayotgani chet el tovariga talab yuqoriligini ko'rsatadi; Xitoy va Rossiyadan olish narxini kuzatib boring."},
+{s:"Dizayn",t:"Italiya keramikasi: 2026 qish plitka tendensiyalari",p:"Ceramics of Italy to'rtta yo'nalishni ajratdi: terrakota, ohaktosh va travertin kabi tabiiy tuproq ranglari; yashil (fistashka, shalfey, zaytun) yangi asosiy neytral rang; haqiqiyroq yog'ochsimon chinni plitka; suv ranglari va yaltiroq, hajmli sirtlar; kulrang va ko'k osmon tuslari.",m:"Floor Covering News, AQSH (Italiya hisoboti), inglizcha, 02.12.2026",u:"https://www.fcnews.net/2026/12/ceramics-of-italy-highlights-four-tile-trends-for-fall-and-winter-2026/",f:"Plitka ko'rgazmasiga yashil va terrakota tuslarini qo'shishni o'ylab ko'ring."},
+{s:"Dizayn",t:"Pantone 2027 rangi: Aqua Splash (14-4812)",p:"Pantone 2027 yil rangi sifatida suv kabi ko'k-yashil «Aqua Splash» tanlandi. Pantone uni raqamli dunyoda yangilovchi va tetiklantiruvchi rang deb ta'riflaydi; mavzu suv, okean va favvoralar. Rang 3-dekabr kuni Mayamidagi Rubell muzeyida namoyish etiladi.",m:"Dezeen, Buyuk Britaniya, inglizcha, 01.12.2026",u:"https://dezeen.com/2026/12/01/pantone-colour-of-the-year-2027-aqua-splash",f:"Ko'k-yashil tuslardagi bo'yoq, plitka va hammom jihozlarini ko'rgazmada ajratib ko'rsating."},
+{s:"Dizayn",t:"NKBA 2027: hammom dizayni uchun 4 asosiy yo'nalish",p:"Hisobotga ko'ra: sog'lomlashtiruvchi jihozlar (isitiladigan pol, bug' dushi), barcha yoshdagilar uchun qulay hammom (pog'onasiz dush, tutqichlar), sovuq kulrang va oq o'rniga iliq tabiiy materiallar (83% dizayner), parvarishi oson va mog'orga chidamli sirtlar. Ochiq javonlar o'rniga tortmalar ommalashmoqda.",m:"Forbes (NKBA hisoboti), AQSH, inglizcha, 02.12.2026",u:"https://www.forbes.com/sites/terriwilliams/2026/12/02/nkba-2027-bathroom-trends-report-4-key-bath-design-themes/",f:"Mog'orga chidamli plitka va iliq rangdagi hammom mahsulotlariga talab oshishi mumkin (taxmin)."},
+{s:"Dizayn",t:"Yog'och va mebel: eksport 2,9 baravar, import 21,8% o'sdi",p:"Yanvar–oktyabrda mebel eksporti 47,3 mln dollar (2,9 baravar ko'p), probka va yog'och buyumlari eksporti 37,2 mln dollar (+90,7%). Shu toifadagi import esa 454,6 mln dollar (+21,8%). Alohida yog'och yoki mebel importi bo'yicha raqam maqolada yo'q.",m:"Spot.uz (Milliy statistika qo'mitasi), O'zbekiston, ruscha, 01.12.2026",u:"https://www.spot.uz/ru/2026/12/01/impex-oct26",f:"Mahalliy mebel ishlab chiqarish o'sayotgani mebel furnituralari va yog'och plitalariga talabni oshirishi mumkin (taxmin)."},
+{s:"Dizayn",old:"05.11.2026",t:"Oshxona dizayni 2027 (NKBA hisoboti, 5-noyabr)",p:"800 dan ortiq mutaxassis so'rovi: ochiq planirovka o'rniga zonalarga bo'lingan oshxona (81%), shamollatish va suv filtri kabi sog'lomlashtiruvchi yechimlar, ko'p vazifali omborxona (88%). Shkaf yangilash eng foydali investitsiya, undan keyin planirovka o'zgartirish.",m:"Kitchen & Bath Design News (NKBA), AQSH, inglizcha, 05.11.2026",u:"https://www.kitchenbathdesign.com/report-signals-new-era-for-kitchen-design-in-2027/",f:"Oshxona shkaflari va furnitura mijozlarga zona va omborxona uchun taklif qilish mumkin."}
+];
+const $=id=>document.getElementById(id);
+const secs=["Hammasi","O'zbekiston","Yangi mahsulotlar","Narxlar","Strategiya","Dizayn"];
+let cur="Hammasi",qs="",VOICE=true,LAST="";
+const SS=window.speechSynthesis;
+function uzVoice(){if(!SS)return null;const a=SS.getVoices();return a.find(v=>/^uz/i.test(v.lang))||a.find(v=>/^tr/i.test(v.lang))||a.find(v=>/^ru/i.test(v.lang))||null}
+function tr2cyr(s){s=s.toLowerCase().replace(/[\u2019\u2018`\u02bc]/g,"'");const P=[[/o'/g,"\u0443"],[/g'/g,"\u0433"],[/sh/g,"\u0448"],[/ch/g,"\u0447"],[/yo/g,"\u0451"],[/yu/g,"\u044e"],[/ya/g,"\u044f"],[/ye/g,"\u0435"]];const C={a:"\u0430",b:"\u0431",d:"\u0434",e:"\u0435",f:"\u0444",g:"\u0433",h:"\u0445",i:"\u0438",j:"\u0436",k:"\u043a",l:"\u043b",m:"\u043c",n:"\u043d",o:"\u043e",p:"\u043f",q:"\u043a",r:"\u0440",s:"\u0441",t:"\u0442",u:"\u0443",v:"\u0432",x:"\u0445",y:"\u0439",z:"\u0437"};return P.reduce((a,[r,x])=>a.replace(r,x),s).replace(/[a-z]/g,c=>C[c]||c).replace(/'/g,"")}
+function speak(t){if(!VOICE||!SS)return;const v=uzVoice();if(!v)return;SS.cancel();const u=new SpeechSynthesisUtterance(/^ru/i.test(v.lang)?tr2cyr(t):t);u.voice=v;u.lang=v.lang;u.rate=.95;SS.speak(u)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function bubble(t,sp){LAST=t;$("bub").innerHTML="<b>Robot:</b> "+esc(t)+`<button class="snd" id="snd" title="Ovozni yoqish/o'chirish">${VOICE?"\ud83d\udd0a":"\ud83d\udd07"}</button>`;if(sp)speak(t)}
+function show(v){["home","p1","p2"].forEach(x=>$(x).hidden=x!=v);window.scrollTo(0,0)}
+function card(d){return `<article><details><summary><span>${esc(d.t)}</span></summary><p>${esc(d.p)}</p><p class="src"><b>Manba:</b> ${esc(d.m)}</p><a class="go" href="${d.u}" target="_blank" rel="noopener">Rasm va to'liq ma'lumotni ko'rish \u2192</a><p class="use"><b>KROFF uchun foydasi:</b> ${esc(d.f)}</p></details></article>`}
+function renderBrief(){$("sub").textContent=SANA+" \u00b7 faqat oxirgi 3 kunlik yangiliklar";const bl=D.filter(d=>!d.old&&(cur=="Hammasi"||d.s==cur));$("brief").innerHTML=(bl.length?"":"<p class='note'>Oxirgi 3 kunda yangi ma'lumot topilmadi.</p>")+bl.map(d=>`<div class="bi"><em>${esc(d.s)}</em><b>${esc(d.t)}</b><span>\u2192 ${esc(d.f)}</span></div>`).join("")}
+function tabsHTML(){return secs.map(s=>`<button class="${s==cur?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}
+function renderList(){
+ $("tabs").innerHTML=tabsHTML();$("tabs1").innerHTML=tabsHTML();
+ let r=D.filter(d=>cur=="Hammasi"||d.s==cur);
+ if(qs)r=r.filter(d=>(d.t+d.p+d.f).toLowerCase().includes(qs));
+ $("list").innerHTML=r.map(card).join("")+(r.length?"":"<p class='note'>Oxirgi 3 kunda yangi ma'lumot topilmadi.</p>")+(cur=="Hammasi"&&!qs?"<p class='note'>Video/blog bo'limi: bugun tekshirilgan video topilmadi, shuning uchun to'qilmadi.</p>":"")}
+function start(){show("p1");speak("Bugungi yangiliklar: "+D.filter(d=>!d.old).length+" ta.")}
+$("go").onclick=start;document.querySelector("#home .robot").onclick=start;
+$("b1").onclick=()=>{show("home");bubble(SALOM,true)};
+$("more").onclick=()=>{show("p2");renderList()};
+$("b2").onclick=()=>show("p1");
+const tabClick=e=>{const t=e.target.closest("[data-s]");if(t){cur=t.dataset.s;renderList();renderBrief()}};$("tabs").onclick=tabClick;$("tabs1").onclick=tabClick;
+$("q").oninput=e=>{qs=e.target.value.trim().toLowerCase();renderList()};
+$("bub").onclick=e=>{if(e.target.id=="snd"){VOICE=!VOICE;if(!VOICE&&SS)SS.cancel();bubble(LAST,VOICE)}};
+renderBrief();renderList();bubble(SALOM,false);
+</script>
+</body></html>
