@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ask{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.ask b{color:var(--ac)}.ask .row{display:flex;gap:8px;margin-top:8px}.ask input{margin:0;flex:1}
+.ask .ans{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8">
 <title>KROFF Yangiliklar Roboti</title>
@@ -84,6 +87,7 @@ summary{font-size:1.12rem}article p{font-size:1.05rem}.use{font-size:1rem}.src{f
 <rect x="30" y="80" width="40" height="24" rx="8" fill="#1f6f54"/><rect x="38" y="86" width="24" height="6" rx="3" fill="#e1f0e9"/>
 <rect x="6" y="38" width="8" height="18" rx="4" fill="#174f3c"/><rect x="86" y="38" width="8" height="18" rx="4" fill="#174f3c"/></svg><h1>Bugun nimani bilish kerak</h1></div><div class="tabs" id="tabs1"></div></aside>
 <div><p class="sub" id="sub"></p>
+<div class="ask" id="ask" hidden><b>Robotdan so'rang</b><div class="row"><input id="askq" placeholder="Savolingizni yozing (masalan: armatura narxi qanday?)"><button class="btn" id="askb">Yuborish</button></div><div class="ans" id="ans" aria-live="polite"></div></div>
 <div id="brief"></div>
 <div class="more"><button class="btn" id="more">Batafsil &rarr;</button></div></div></div>
 </section>
@@ -193,6 +197,16 @@ async function loadDB(){try{
  D=y.map(r=>({id:r.id,s:KEY[r.bolim]||"Yangi mahsulot",top:r.muhim?1:0,old:r.sana<cut,t:r.sarlavha,p:r.matn||"",n:r.narx,k:r.korxona,m:(r.manba||"")+(r.sana?", "+r.sana:""),u:r.havola||"#",f:r.foyda||""}));
  mk.forEach(r=>MARK[r.yangilik_id]=r.holat);EXTRA={narxlar:np,korxonalar:ko,tenderlar:te};FROMDB=true;
  renderBrief();renderList()}catch(_){/* internet yo'q: ichidagi ma'lumot ko'rsatiladi */}}
+let askBusy=false;
+(async()=>{try{if(window.claude&&claude.use){const sm=await claude.use("sample");if(sm)$("ask").hidden=false}}catch(_){}})();
+async function askBot(){const q=$("askq").value.trim();if(!q||askBusy)return;askBusy=true;$("askb").disabled=true;$("ans").textContent="Robot o'ylayapti...";
+ try{const sm=await claude.use("sample");if(!sm)throw{code:"none"};
+  const ctx=D.filter(d=>vis(d)).slice(0,40).map(d=>({bolim:d.s,sarlavha:d.t,matn:d.p,foyda:d.f,manba:d.m,havola:d.u,eski:d.old||""}));
+  const ins="Sen KROFF qurilish materiallari do'konining (Qorovulbozor, Buxoro, O'zbekiston) yordamchi robotisan. Rahbar do'kon, metall servis, ishlab chiqarish rejalari va tenderlar bilan band. Faqat o'zbek tilida (lotin yozuvi), qisqa va aniq javob ber. Quyidagi yangiliklar ro'yxatiga tayan; ro'yxatda bo'lmagan narx, raqam yoki sanani to'qima, bilmasang ochiq ayt. Umumiy biznes maslahati so'ralsa, buni taxmin ekanini ayt va foyda, mablag', xavfni hisobga olishni eslat.\n\nYANGILIKLAR (JSON):\n"+JSON.stringify(ctx)+"\n\nSAVOL: "+q;
+  const r=await sm(ins,{cache:false,onText:({text})=>{$("ans").textContent=text}});if(r&&r.text)$("ans").textContent=r.text}
+ catch(e){$("ans").textContent=e&&e.code=="not_granted"?"Ruxsat berilmadi. Qayta urinib, ruxsat bering.":e&&e.code=="rate_limited"?"Juda tez-tez so'raldi, biroz kuting.":"Hozir javob berib bo'lmadi."}
+ askBusy=false;$("askb").disabled=false}
+$("askb").onclick=askBot;$("askq").onkeydown=e=>{if(e.key=="Enter")askBot()};
 loadDB();
 </script>
 </body>
